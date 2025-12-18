@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>3-Tier Docker App</title>
+</head>
+<body>
+  <h2>Enter Name</h2>
+
+  <input id="name" />
+  <button onclick="submitName()">Submit</button>
+  <button onclick="fetchNames()">Fetch</button>
+
+  <ul id="list"></ul>
+
+  <script>
+    function submitName() {
+      fetch("http://localhost:5000/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: document.getElementById("name").value })
+      });
+    }
+
+    function fetchNames() {
+      fetch("http://localhost:5000/fetch")
+        .then(res => res.json())
+        .then(data => {
+          let list = document.getElementById("list");
+          list.innerHTML = "";
+          data.forEach(n => {
+            let li = document.createElement("li");
+            li.innerText = n;
+            list.appendChild(li);
+          });
+        });
+    }
+  </script>
+</body>
+</html>
+
